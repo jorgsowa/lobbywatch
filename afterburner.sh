@@ -276,6 +276,18 @@ do
   > "$file";
 done
 
+# The phpgen remember-me cookie is base64("username:") and is trusted without verification
+for file in $dir/components/security/user_identity_storage/user_identity_session_storage.php
+do
+  echo "Process $file";
+  mv "$file" "$file.bak";
+  cat "$file.bak" |
+    perl -p -e's/^(\s*)return \$this->restoreFromRememberMeCookie\(\);$/\1return null; \/\/ Afterburned: remember-me disabled/' |
+    perl -p -e's/^(\s*)if \(\$identity->persistent\) \{$/\1if (false) { \/\/ Afterburned: remember-me disabled/' |
+    perl -p -e's/(<\?php)/\1\n\/\/ Processed by afterburner.sh\n\n/' \
+  > "$file";
+done
+
 for file in $dir/database_engine/mysql_engine.php $dir/database_engine/commands.php
 do
   echo "Process $file";
@@ -314,6 +326,15 @@ do
    perl -p -e's%('\''|")(list/grid_toolbar_selection_button.tpl)\1%\1custom_templates/\2\1%g' |
    perl -p -e's%\{if \$id\}id="\{\$id\}"\{/if\}%{if \$id}id="{\$id}" {/if}%' |
    perl -p -e's%('\''|")(list/grid_column_header.tpl)\1%\1custom_templates/\2\1%g' \
+  > "$file";
+done
+
+for file in $templates_dir/login_control.tpl
+do
+  echo "Process $file";
+  mv "$file" "$file.bak";
+  cat "$file.bak" |
+   perl -0 -p -e's%\s*<div class="form-group">\s*<div class="checkbox">\s*<label>\s*<input type="checkbox" name="saveidentity".*?</div>\s*</div>%%s' \
   > "$file";
 done
 

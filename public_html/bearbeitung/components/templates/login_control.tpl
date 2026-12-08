@@ -30,15 +30,6 @@
             </div>
         {/if}
 
-        <div class="form-group">
-            <div class="checkbox">
-                <label>
-                    <input type="checkbox" name="saveidentity" id="saveidentity" {if $LoginControl->GetLastSaveidentity()} checked="checked"{/if}>
-                    {$Captions->GetMessageString('RememberMe')}
-                </label>
-            </div>
-        </div>
-
         {if $LoginControl->GetErrorMessage() != '' }
             <div class="alert alert-danger">
                 {$LoginControl->GetErrorMessage()}

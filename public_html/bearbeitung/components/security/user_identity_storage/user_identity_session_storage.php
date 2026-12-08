@@ -1,4 +1,7 @@
 <?php
+// Processed by afterburner.sh
+
+
 
 include_once dirname(__FILE__) . '/' . '../user_identity.php';
 include_once dirname(__FILE__) . '/' . 'user_identity_storage.php';
@@ -53,7 +56,7 @@ class UserIdentitySessionStorage implements UserIdentityStorage
     {
         $this->sessionWrapper->setValue(self::KEY_SESSION_IDENTITY, serialize($identity));
 
-        if ($identity->persistent) {
+        if (false) { // Afterburned: remember-me disabled
             setcookie(
                 self::KEY_REMEMBER_ME,
                 $this->rememberMeGenerator->encode($identity),
@@ -74,7 +77,7 @@ class UserIdentitySessionStorage implements UserIdentityStorage
     public function getUserIdentity()
     {
         if (!$this->sessionWrapper->isValueSet(self::KEY_SESSION_IDENTITY)) {
-            return $this->restoreFromRememberMeCookie();
+            return null; // Afterburned: remember-me disabled
         }
 
         return unserialize($this->sessionWrapper->getValue(self::KEY_SESSION_IDENTITY));
